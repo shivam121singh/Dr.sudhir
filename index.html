@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sudhir Kumar | Ph.D. (CSE) — IIT Patna</title>
+  <meta name="description" content="Academic Portfolio of Dr. Sudhir Kumar, Ph.D. in Computer Science and Engineering from IIT Patna. Specializing in Federated Learning, Edge AI, and Air Quality Forecasting." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Three.js for Subtle 3D Atmospheric/Federated Node Backdrop -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #f5f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf1f7;
+      --border-soft: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(67, 56, 202, 0.35);
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+
+      --accent-indigo: #4338ca;
+      --accent-indigo-soft: rgba(67, 56, 202, 0.1);
+      --accent-amber: #c2410c;
+      --accent-amber-soft: rgba(194, 65, 12, 0.1);
+      --accent-teal: #0f766e;
+      --accent-teal-soft: rgba(15, 118, 110, 0.1);
+      --accent-gold: #b45309;
+      --accent-gold-soft: rgba(180, 83, 9, 0.12);
+
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 20px 40px -12px rgba(67, 56, 202, 0.16), 0 4px 10px rgba(15, 23, 42, 0.06);
+
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Subtle 3D Canvas & Soft Color Wash */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .ambient-wash {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(67, 56, 202, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(194, 65, 12, 0.07), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(15, 118, 110, 0.07), transparent 45%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-subtle);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-indigo), var(--accent-teal));
+      border-radius: 999px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.95rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--ink-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      border: 1px solid rgba(67, 56, 202, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-indigo);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-amber));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--ink-primary);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: var(--accent-amber);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 96vh;
+      display: flex;
+      align-items: center;
+      padding-top: 6.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: var(--accent-teal-soft);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      color: var(--accent-teal);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.8vw, 3.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+      color: var(--ink-primary);
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(120deg, var(--accent-indigo) 15%, var(--accent-teal) 60%, var(--accent-amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-affiliation {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent-indigo);
+      font-weight: 500;
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .hero-bio {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      max-width: 630px;
+      margin-bottom: 1.9rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      margin-bottom: 2.3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), #3730a3);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -6px rgba(67, 56, 202, 0.42);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(67, 56, 202, 0.52);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .stat-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent-indigo);
+    }
+
+    .stat-item p {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* 3D Profile Card & Fixed Zoomed Image */
+    .profile-3d-wrapper {
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 24px;
+      padding: 1.35rem;
+      background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-hover);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.25s ease;
+    }
+
+    .profile-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Fixed container so image never overflows or shifts */
+    .profile-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      margin-bottom: 1.2rem;
+    }
+.profile-photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 16%;
+  transform: scale(1.18);
+  transform-origin: center 18%;
+}
+/* 
+.profile-card:hover .profile-photo-frame img {
+  transform: scale(1.25);
+} */
+/* 
+    .profile-card:hover .profile-photo-frame img {
+      transform: scale(1.72);
+    } */
+
+    .profile-meta {
+      transform: translateZ(20px);
+    }
+
+    .profile-meta h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .profile-meta .role {
+      color: var(--accent-teal);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin: 0.15rem 0 0.85rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .profile-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border-radius: 7px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      border: 1px solid rgba(67, 56, 202, 0.18);
+    }
+
+    .profile-socials {
+      display: flex;
+      gap: 0.6rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .profile-socials a {
+      flex: 1;
+      text-align: center;
+      padding: 0.55rem;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .profile-socials a:hover {
+      background: var(--accent-indigo-soft);
+      border-color: rgba(67, 56, 202, 0.3);
+      color: var(--accent-indigo);
+    }
+
+    /* Surface Cards */
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Research Grid */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .research-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.8rem;
+    }
+
+    .research-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .icon-indigo { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
+    .icon-amber  { background: var(--accent-amber-soft);  color: var(--accent-amber); }
+    .icon-teal   { background: var(--accent-teal-soft);   color: var(--accent-teal); }
+
+    .research-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .research-card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Experience & Education */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+      border-left: 2px solid rgba(67, 56, 202, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.23rem;
+      top: 1.55rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      border: 3px solid var(--bg-canvas);
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.35);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+      margin-bottom: 0.3rem;
+      display: inline-block;
+    }
+
+    .timeline-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .timeline-list {
+      padding-left: 1.15rem;
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .score-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 7px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+    }
+
+    /* Publications */
+    .pub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.62rem 1rem 0.62rem 2.45rem;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .pub-card {
+      padding: 1.45rem 1.7rem;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .pub-card:hover {
+      border-color: var(--border-strong);
+      transform: translateX(4px);
+    }
+
+    .pub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge-type {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-patent  { background: var(--accent-gold-soft);   color: var(--accent-gold);   border: 1px solid rgba(180, 83, 9, 0.25); }
+    .badge-journal { background: var(--accent-teal-soft);   color: var(--accent-teal);   border: 1px solid rgba(15, 118, 110, 0.25); }
+    .badge-review  { background: var(--accent-amber-soft);  color: var(--accent-amber);  border: 1px solid rgba(194, 65, 12, 0.25); }
+    .badge-conf    { background: var(--accent-indigo-soft); color: var(--accent-indigo); border: 1px solid rgba(67, 56, 202, 0.25); }
+
+    .badge-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .pub-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .pub-authors {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .pub-authors strong {
+      color: var(--accent-indigo);
+      font-weight: 700;
+    }
+
+    .pub-venue {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .pub-doi {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-teal);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: fit-content;
+    }
+
+    .pub-doi:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills & Achievements */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .skill-group {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .skill-group h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--accent-indigo);
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      border-color: rgba(15, 118, 110, 0.25);
+    }
+
+    .achievement-grid {
+      margin-top: 2.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .ach-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .ach-icon {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.2rem;
+      align-items: stretch;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin-top: 1.35rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      text-decoration: none;
+      color: var(--ink-primary);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .contact-item:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      transform: translateX(4px);
+    }
+
+    .contact-item i {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1.05rem;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      background: var(--bg-surface);
+      border-color: var(--accent-indigo);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      padding: 2.2rem 0;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .two-col-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-3d-wrapper {
+        order: -1;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        flex-direction: column;
+        padding: 1.4rem 2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-wash"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        Dr. Sudhir Kumar <span class="badge">IIT Patna</span>
+      </a>
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience & Education</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#skills">Skills & Honors</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Ph.D. in Computer Science & Engineering
+          </div>
+          <h1>Dr. <span class="gradient-text">Sudhir Kumar</span></h1>
+          <p class="hero-subtitle">AI Researcher &bull; Federated Learning &bull; Edge Intelligence</p>
+          <div class="hero-affiliation">
+            <span><i class="fas fa-university"></i> Indian Institute of Technology (IIT), Patna</span>
+            <span>&bull;</span>
+            <span><i class="fas fa-id-badge"></i> Roll No: 2221cs14</span>
+          </div>
+          <p class="hero-bio">
+            Computer Science and Engineering researcher developing lightweight, privacy-preserving, and energy-efficient deep learning frameworks for environmental forecasting, multi-pollutant air quality prediction, time-series analysis, and IoT-enabled edge systems.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#publications" class="btn btn-primary">
+              <i class="fas fa-book-open"></i> View Publications
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fas fa-paper-plane"></i> Collaborate
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3>18+</h3>
+              <p>Journals & Conferences</p>
+            </div>
+            <div class="stat-item">
+              <h3>11.7</h3>
+              <p>Peak Impact Factor</p>
+            </div>
+            <div class="stat-item">
+              <h3>1</h3>
+              <p>Indian Patent Filed</p>
+            </div>
+            <div class="stat-item">
+              <h3>5+</h3>
+              <p>Theses & Projects Guided</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Tilt Profile Card -->
+        <div class="profile-3d-wrapper reveal">
+          <div class="profile-card" id="tiltProfileCard">
+            <!-- Fixed Image Frame with Zoomed Upper/Mid Framing -->
+            <div class="profile-photo-frame">
+              <img src="professor.jpg" alt="Dr. Sudhir Kumar - IIT Patna" />
+            </div>
+
+            <div class="profile-meta">
+              <h3>Dr. Sudhir Kumar</h3>
+              <p class="role">Ph.D. (CSE), IIT Patna &bull; GATE & UGC-NET</p>
+              <div class="profile-tags">
+                <span>Federated Learning</span>
+                <span>Knowledge Distillation</span>
+                <span>Edge AI & IoT</span>
+                <span>Air Quality AI</span>
+              </div>
+              <div class="profile-socials">
+                <a href="https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=sudhir+kumar+iit+patna&oq=" target="_blank" rel="noopener noreferrer" title="Google Scholar">
+                  <i class="fas fa-graduation-cap"></i> Scholar
+                </a>
+                <a href="https://www.linkedin.com/in/dr-sudhir-kumar-346372a4?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                  <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:sudhir_2221cs14@iitp.ac.in" title="IIT Patna Email">
+                  <i class="fas fa-envelope"></i> Email
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Focus Section -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Core Domains</span>
+        <h2 class="section-title">Research Interests & Contributions</h2>
+      </div>
+
+      <div class="research-grid">
+        <div class="surface-card research-card tilt-card reveal">
+          <div class="research-icon icon-indigo"><i class="fas fa-network-wired"></i></div>
+          <h3>Federated Learning & Aggregation</h3>
+          <p>Privacy-aware, decentralized model training across heterogeneous edge nodes using FedAvg, FedProx, FedKD, and attention-guided neuron matching.</p>
+        </div>
+
+        <div class="surface-card research-card tilt-card reveal">
+          <div class="research-icon icon-amber"><i class="fas fa-compress-arrows-alt"></i></div>
+          <h3>Knowledge Distillation & Lightweight AI</h3>
+          <p>Compressing high-capacity Spatio-Temporal Graph Convolutional & Transformer networks into energy-efficient architectures for resource-constrained hardware.</p>
+        </div>
+
+        <div class="surface-card research-card tilt-card reveal">
+          <div class="research-icon icon-teal"><i class="fas fa-smog"></i></div>
+          <h3>Air Quality & Climate Forecasting</h3>
+          <p>Multi-pollutant (PM2.5, PM10, O3, NO2) forecasting combining satellite remote sensing, ground sensor networks, and explainable hybrid deep learning.</p>
+        </div>
+
+        <div class="surface-card research-card tilt-card reveal">
+          <div class="research-icon icon-indigo"><i class="fas fa-microchip"></i></div>
+          <h3>IoT-Enabled Edge Intelligence</h3>
+          <p>Real-time disaster early warning systems (EWS), smart meter energy forecasting, and 5G network anomaly detection deployed directly on edge devices.</p>
+        </div>
+
+        <div class="surface-card research-card tilt-card reveal">
+          <div class="research-icon icon-amber"><i class="fas fa-brain"></i></div>
+          <h3>Hybrid Neural Architectures</h3>
+          <p>Designing novel combinations of GRU, LSTM, BiLSTM, CNN, GCN, TCN, and Attention-driven Transformers for complex multi-variate time-series data.</p>
+        </div>
+
+        <div class="surface-card research-card tilt-card reveal">
+          <div class="research-icon icon-teal"><i class="fas fa-satellite"></i></div>
+          <h3>Remote Sensing & Environmental AI</h3>
+          <p>Satellite-driven environmental monitoring, floodwater level prediction, and sustainable urban air-pollution mitigation modeling across Indian cities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Academic Journey</span>
+        <h2 class="section-title">Experience & Education</h2>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="reveal">
+          <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.4rem; color: var(--accent-indigo);">
+            <i class="fas fa-chalkboard-teacher"></i> Academic & Teaching Experience
+          </h3>
+          <div class="timeline">
+            <div class="timeline-item surface-card">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">January 2022 – 2026</span>
+              <h3>Teaching Assistant (TA)</h3>
+              <p class="timeline-org">Indian Institute of Technology (IIT), Patna, India</p>
+              <ul class="timeline-list">
+                <li>Assisted in core subjects: Internet of Things (IoT), Machine Learning, and Cloud Computing.</li>
+                <li>Guided <strong>3 M.Tech.</strong> and <strong>2 B.Tech.</strong> students in theses and projects, resulting in multiple journal and conference publications.</li>
+                <li>Supported laboratory sessions, assignment evaluations, and collaborative research under supervision.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item surface-card">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">July 2019 – May 2021</span>
+              <h3>Assistant Professor</h3>
+              <p class="timeline-org">Parul University, Vadodara, Gujarat, India</p>
+              <ul class="timeline-list">
+                <li>Taught undergraduate Computer Science courses in Internet of Things (IoT), Networking, and Artificial Intelligence.</li>
+                <li>Actively contributed as a member of the Examination Cell for smooth examination conduct.</li>
+                <li>Mentored multiple B.Tech. students in project development, research, and placements.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.4rem; color: var(--accent-teal);">
+            <i class="fas fa-user-graduate"></i> Education Credentials
+          </h3>
+          <div class="timeline">
+            <div class="timeline-item surface-card">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2022 – 2026</span>
+              <h3>Ph.D. in Computer Science & Engineering</h3>
+              <p class="timeline-org">Indian Institute of Technology (IIT), Patna</p>
+              <span class="score-pill">CGPA: 7.58</span>
+            </div>
+
+            <div class="timeline-item surface-card">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2017 – 2019</span>
+              <h3>M.Tech. in Computer Science & Engineering</h3>
+              <p class="timeline-org">National Institute of Technology (NIT), Hamirpur</p>
+              <span class="score-pill">CGPA: 7.56</span>
+            </div>
+
+            <div class="timeline-item surface-card">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2011 – 2015</span>
+              <h3>B.Tech. in Computer Science & Engineering</h3>
+              <p class="timeline-org">Integral University, Lucknow, U.P., India</p>
+              <span class="score-pill">Percentage: 63.03%</span>
+            </div>
+
+            <div class="timeline-item surface-card">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2009 & 2011</span>
+              <h3>Senior Secondary (12th) & Secondary (10th) — Science</h3>
+              <p class="timeline-org">Uttar Pradesh (UP) Board</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="score-pill">12th (2011): 78.0%</span>
+                <span class="score-pill">10th (2009): 68.0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications & Patent Section -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Scholarly Output</span>
+        <h2 class="section-title">Patents & Publications</h2>
+      </div>
+
+      <div class="pub-controls reveal">
+        <div class="filter-tabs" id="pubFilters">
+          <button class="filter-btn active" data-filter="all">All (19)</button>
+          <button class="filter-btn" data-filter="patent">Patent (1)</button>
+          <button class="filter-btn" data-filter="journal">Published Journals (4)</button>
+          <button class="filter-btn" data-filter="review">Under Review (5)</button>
+          <button class="filter-btn" data-filter="conference">Conferences (9)</button>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="pubSearch" placeholder="Search title, model, IEEE, 2026..." />
+        </div>
+      </div>
+
+      <div class="pub-list" id="pubList"></div>
+    </div>
+  </section>
+
+  <!-- Technical Skills, Courses & Qualifications -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Technical Stack & Honors</span>
+        <h2 class="section-title">Skills, Courses & Qualifications</h2>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="surface-card skill-group">
+          <h3><i class="fas fa-code"></i> Programming & Core</h3>
+          <div class="skill-chips">
+            <span class="chip">Python (Advanced)</span>
+            <span class="chip">C</span>
+            <span class="chip">Data Structures</span>
+            <span class="chip">Algorithms</span>
+            <span class="chip">Operating Systems</span>
+            <span class="chip">Computer Networks</span>
+          </div>
+        </div>
+
+        <div class="surface-card skill-group">
+          <h3><i class="fas fa-layer-group"></i> Deep Learning & Federated AI</h3>
+          <div class="skill-chips">
+            <span class="chip">PyTorch</span>
+            <span class="chip">TensorFlow</span>
+            <span class="chip">Keras</span>
+            <span class="chip">Knowledge Distillation</span>
+            <span class="chip">FedAvg</span>
+            <span class="chip">FedProx</span>
+            <span class="chip">FedKD</span>
+            <span class="chip">Model Heterogeneity</span>
+          </div>
+        </div>
+
+        <div class="surface-card skill-group">
+          <h3><i class="fas fa-chart-line"></i> Machine Learning & Libraries</h3>
+          <div class="skill-chips">
+            <span class="chip">Scikit-learn</span>
+            <span class="chip">XGBoost</span>
+            <span class="chip">Time-Series Forecasting</span>
+            <span class="chip">Model Optimization</span>
+            <span class="chip">NumPy & Pandas</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">Matplotlib & Seaborn</span>
+            <span class="chip">PyCaret</span>
+          </div>
+        </div>
+
+        <div class="surface-card skill-group">
+          <h3><i class="fas fa-server"></i> Hardware, Tools & Platforms</h3>
+          <div class="skill-chips">
+            <span class="chip">Edge Devices (IoT)</span>
+            <span class="chip">High-Performance Clusters</span>
+            <span class="chip">Google Colab</span>
+            <span class="chip">Jupyter Notebook</span>
+            <span class="chip">Git</span>
+            <span class="chip">VS Code</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievement-grid reveal">
+        <div class="surface-card ach-card">
+          <div class="ach-icon"><i class="fas fa-award"></i></div>
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin-bottom: 0.25rem;">
+              GATE Qualified (2017)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+              Qualified the Graduate Aptitude Test in Engineering (GATE), a national-level engineering examination conducted by IITs.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-card ach-card">
+          <div class="ach-icon"><i class="fas fa-certificate"></i></div>
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin-bottom: 0.25rem;">
+              UGC-NET Qualified (2022)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+              Qualified the University Grants Commission National Eligibility Test (UGC-NET) for Assistant Professor eligibility.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Academic & Research Inquiries</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="surface-card reveal">
+          <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.45rem;">
+            Direct Contact Details
+          </h3>
+          <p style="color: var(--ink-secondary); font-size: 0.9rem;">
+            Open to research collaborations in Federated Learning, Edge AI, Environmental Intelligence, academic roles, and invited talks.
+          </p>
+
+          <div class="contact-info-list">
+            <a href="mailto:sudhir_2221cs14@iitp.ac.in" class="contact-item">
+              <i class="fas fa-university"></i>
+              <div>
+                <div style="font-size: 0.76rem; color: var(--ink-muted);">Institutional Email</div>
+                <div style="font-weight: 600;">sudhir_2221cs14@iitp.ac.in</div>
+              </div>
+            </a>
+
+            <a href="mailto:sudhir1234india@gmail.com" class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <div style="font-size: 0.76rem; color: var(--ink-muted);">Personal Email</div>
+                <div style="font-weight: 600;">sudhir1234india@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="tel:+918377801314" class="contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <div style="font-size: 0.76rem; color: var(--ink-muted);">Phone</div>
+                <div style="font-weight: 600;">+91-8377801314</div>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <div style="font-size: 0.76rem; color: var(--ink-muted);">Affiliation</div>
+                <div style="font-weight: 600;">Dept. of CSE, IIT Patna, Bihar, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card reveal">
+          <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">
+            Send a Message
+          </h3>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <input type="text" id="senderName" placeholder="Your Name / Institution" required />
+            </div>
+            <div class="form-group">
+              <input type="email" id="senderEmail" placeholder="Your Email Address" required />
+            </div>
+            <div class="form-group">
+              <input type="text" id="senderSubject" placeholder="Subject (e.g., Research Collaboration / Paper Inquiry)" required />
+            </div>
+            <div class="form-group">
+              <textarea id="senderMessage" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: auto;">
+              <i class="fas fa-paper-plane"></i> Compose Email
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <strong>Dr. Sudhir Kumar</strong> &bull; Ph.D. in Computer Science and Engineering, Indian Institute of Technology (IIT), Patna.</p>
+    </div>
+  </footer>
+
+  <script>
+    const publications = [
+      {
+        category: "patent",
+        badge: "Indian Patent",
+        badgeClass: "badge-patent",
+        meta: "LRN: P6743-IN | Revision Submitted",
+        title: "Design of an IoT-Edge ML-based Disaster Early Warning System (EWS) for Natural Disasters Prediction in Real-time.",
+        authors: "Kumar, S., Misra, R., Bamrara, M., Mittal, T., Singh, T. N., & Kour, V.",
+        venue: "Indian Patent Office (Application LRN: P6743-IN)",
+        doi: ""
+      },
+      {
+        category: "journal",
+        badge: "SCIE Journal",
+        badgeClass: "badge-journal",
+        meta: "Impact Factor: 4.9 (Elsevier)",
+        title: "KDAQnet: A lightweight and accurate deep learning framework for satellite-based multi-pollutant air quality forecasting with knowledge distillation.",
+        authors: "Kumar, S., Kour, V., Jain, N., Mishra, S., Misra, R., & Singh, T. N. (2026).",
+        venue: "Remote Sensing Applications: Society and Environment — Published.",
+        doi: ""
+      },
+      {
+        category: "journal",
+        badge: "SCIE Journal",
+        badgeClass: "badge-journal",
+        meta: "Impact Factor: ≈ 4.0 (Springer)",
+        title: "GRU–LSTM with attention-based forecasting for enhanced air quality.",
+        authors: "Kumar, S., Kour, V., Kumar, P., et al. (2025).",
+        venue: "Natural Hazards, 121, 15925–15947.",
+        doi: "10.1007/s11069-025-07408-8"
+      },
+      {
+        category: "journal",
+        badge: "SCIE Journal",
+        badgeClass: "badge-journal",
+        meta: "Impact Factor: 3.9 (IEEE)",
+        title: "Optimizing air pollution forecasting models through knowledge distillation: A novel GCN and TRANS_GRU methodology for Indian cities.",
+        authors: "Kumar, S., et al. (2025).",
+        venue: "IEEE Access, 13, 40237–40257.",
+        doi: "10.1109/ACCESS.2025.3546504"
+      },
+      {
+        category: "journal",
+        badge: "SCIE Journal",
+        badgeClass: "badge-journal",
+        meta: "Impact Factor: 3.4 (Springer)",
+        title: "FedHAttn: An Attention-Based Homogeneous Aggregation Framework for Energy-Efficient and Accurate PM2.5 Prediction in IoAP-Enabled Edge Devices.",
+        authors: "Kumar, S., Kour, V., Mishra, S., Minhas, T. S., Misra, R., & Singh, T. N. (2026).",
+        venue: "International Journal of Machine Learning and Cybernetics — Published.",
+        doi: ""
+      },
+      {
+        category: "review",
+        badge: "Under Review",
+        badgeClass: "badge-review",
+        meta: "Impact Factor: 11.7 (IEEE)",
+        title: "ESA-MHFL: Efficient synchronization and aggregation in model heterogeneous federated PM2.5 prediction.",
+        authors: "Kumar, S., Kour, V., Sahu, S., Mishra, S., Kumar, A., Misra, R., & Singh, T. N. (2026).",
+        venue: "IEEE Transactions on Industrial Informatics — Under Review.",
+        doi: ""
+      },
+      {
+        category: "review",
+        badge: "Communicated",
+        badgeClass: "badge-review",
+        meta: "Impact Factor: 9.4 (SCIE, Elsevier)",
+        title: "AirSLM: A Markov Chain-Enhanced SLM-TCN Framework for Zero-Shot and Explainable Air Quality Prediction.",
+        authors: "Kumar, S., Mishra, S., Misra, R., & Singh, T. N. (2026).",
+        venue: "Expert Systems with Applications — Communicated.",
+        doi: ""
+      },
+      {
+        category: "review",
+        badge: "Under Review",
+        badgeClass: "badge-review",
+        meta: "Impact Factor: 4.3 (SCIE, ACM)",
+        title: "KDFLOH: An optimized latency and scalable PM2.5 forecasting with federated knowledge distillation.",
+        authors: "Kumar, S., Mishra, S., Kour, V., Rai, P., Bhattarai, Y., Misra, R., & Singh, T. N. (2026).",
+        venue: "ACM Transactions on Internet of Things (TIOT) — Under Review.",
+        doi: ""
+      },
+      {
+        category: "review",
+        badge: "Communicated",
+        badgeClass: "badge-review",
+        meta: "Impact Factor: 3.6 (SCI, Springer)",
+        title: "AFLAME: Adaptive federated learning with attention-guided neuron matching aggregation for spatio-temporal PM2.5 forecasting.",
+        authors: "Kumar, S., Kour, V., Mishra, S., Misra, R., & Singh, T. N. (2026).",
+        venue: "Environmental Monitoring and Assessment — Communicated.",
+        doi: ""
+      },
+      {
+        category: "review",
+        badge: "Revision (R2)",
+        badgeClass: "badge-review",
+        meta: "Impact Factor: ≈ 2.5 (Springer)",
+        title: "Hybrid deep learning for air pollution forecasting in Indian cities: Integrating GCN and ConvTRANS for dominant pollutants.",
+        authors: "Kumar, S., Kour, V., Sarkar, K., Mishra, S., & Misra, R. (2026).",
+        venue: "Soft Computing — Revision Submitted (R2).",
+        doi: ""
+      },
+      {
+        category: "conference",
+        badge: "IEEE Conference",
+        badgeClass: "badge-conf",
+        meta: "Accepted (2026)",
+        title: "Optimizing power–accuracy tradeoff in air pollution forecasting for edge-based quantized models.",
+        authors: "Kumar, S., Kour, V., Sahu, S., Choudha, V., & Misra, R. (2026).",
+        venue: "Proceedings of the IEEE International Conference on Big Data (BigData 2026).",
+        doi: ""
+      },
+      {
+        category: "conference",
+        badge: "IEEE Conference",
+        badgeClass: "badge-conf",
+        meta: "Accepted (2026)",
+        title: "FedTransAQP: Federated transformers for air quality (PM2.5, PM10, O3) prediction across multiple cities.",
+        authors: "Kumar, S., Kour, V., Sahu, S., & Misra, R. (2026).",
+        venue: "Proceedings of the IEEE International Conference on Recent Advances in Systems Science and Engineering (RASSE), Singapore.",
+        doi: ""
+      },
+      {
+        category: "conference",
+        badge: "IEEE Conference",
+        badgeClass: "badge-conf",
+        meta: "Accepted (2026)",
+        title: "FedEnergy: Federated learning for energy consumption forecasting on smart meters using a hybrid TCN–Transformer model.",
+        authors: "Kour, V., Kumar, S., Sahu, S., & Misra, R. (2026).",
+        venue: "IEEE Big Data Conference 2026.",
+        doi: ""
+      },
+      {
+        category: "conference",
+        badge: "IEEE BigData",
+        badgeClass: "badge-conf",
+        meta: "Washington, DC, USA (2024)",
+        title: "Statistical Modeling of Air Pollutants for Predicting AQI Levels.",
+        authors: "S. Kumar, S. Mehra, H. Jha, V. Kour and R. Misra (2024).",
+        venue: "2024 IEEE International Conference on Big Data (BigData), pp. 4334–4341.",
+        doi: "10.1109/BigData62323.2024.10825033"
+      },
+      {
+        category: "conference",
+        badge: "IEEE BigData",
+        badgeClass: "badge-conf",
+        meta: "Washington, DC, USA (2024)",
+        title: "A Novel Hybrid CNN-Transformer Framework for Spatiotemporal Prediction of O3.",
+        authors: "S. Kumar, V. Kour, N. Jain and R. Misra (2024).",
+        venue: "2024 IEEE International Conference on Big Data (BigData), pp. 4327–4333.",
+        doi: "10.1109/BigData62323.2024.10825690"
+      },
+      {
+        category: "conference",
+        badge: "IEEE BigData",
+        badgeClass: "badge-conf",
+        meta: "Washington, DC, USA (2024)",
+        title: "Advancing PM2.5 and NO2 Prediction Accuracy through the ConvTrans Model: A Novel Application of Hybrid Deep Learning Technologies.",
+        authors: "V. Kour, S. Kumar, R. Misra and T. N. Singh (2024).",
+        venue: "2024 IEEE International Conference on Big Data (BigData), pp. 4320–4326.",
+        doi: "10.1109/BigData62323.2024.10825906"
+      },
+      {
+        category: "conference",
+        badge: "IEEE ETNCC",
+        badgeClass: "badge-conf",
+        meta: "Windhoek, Namibia (2024)",
+        title: "Scalable and Accurate Anomaly Detection in 5G Networks with ConvLSTM.",
+        authors: "S. Kumar, V. Kour, R. K. Sah and R. Misra (2024).",
+        venue: "2024 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC), pp. 1–7.",
+        doi: "10.1109/ETNCC63262.2024.10767523"
+      },
+      {
+        category: "conference",
+        badge: "ICIPCN",
+        badgeClass: "badge-conf",
+        meta: "Dhulikhel, Nepal (2024)",
+        title: "Enhanced Forecasting Accuracy: Leveraging GRU+BiLSTM with Attention for Precise Floodwater Level Prediction.",
+        authors: "S. Kumar, V. Kour, A. Verma, R. K. Sah and R. Misra (2024).",
+        venue: "2024 5th International Conference on Image Processing and Capsule Networks (ICIPCN), pp. 108–115.",
+        doi: "10.1109/ICIPCN63822.2024.00026"
+      },
+      {
+        category: "conference",
+        badge: "Springer",
+        badgeClass: "badge-conf",
+        meta: "Book Chapter / Conf. (2022)",
+        title: "End-to-end network slicing for 5G and beyond communications.",
+        authors: "Gupta, R. K., Kumar, S., Kumar, P., & Misra, R. (2022).",
+        venue: "XVIII International Conference on Data Science and Intelligent Analysis of Information, pp. 435–444. Cham: Springer.",
+        doi: ""
+      }
+    ];
+
+    const pubListEl = document.getElementById("pubList");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("pubSearch");
+    let currentFilter = "all";
+
+    function highlightAuthor(text) {
+      return text.replace(/(Kumar, S\.|S\. Kumar)/g, "<strong>$1</strong>");
+    }
+
+    function renderPublications() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = publications.filter(pub => {
+        const matchesCat = currentFilter === "all" || pub.category === currentFilter;
+        const matchesQuery =
+          pub.title.toLowerCase().includes(query) ||
+          pub.authors.toLowerCase().includes(query) ||
+          pub.venue.toLowerCase().includes(query) ||
+          pub.meta.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        pubListEl.innerHTML = `<div class="surface-card" style="text-align:center; color: var(--ink-muted);">No matching publications found for "${searchInput.value}".</div>`;
+        return;
+      }
+
+      pubListEl.innerHTML = filtered.map(pub => `
+        <article class="pub-card">
+          <div class="pub-badges">
+            <span class="badge-type ${pub.badgeClass}">${pub.badge}</span>
+            <span class="badge-meta">${pub.meta}</span>
+          </div>
+          <h3 class="pub-title">${pub.title}</h3>
+          <p class="pub-authors">${highlightAuthor(pub.authors)}</p>
+          <p class="pub-venue">${pub.venue}</p>
+          ${pub.doi ? `<a href="https://doi.org/${pub.doi}" target="_blank" class="pub-doi"><i class="fas fa-external-link-alt"></i> DOI: ${pub.doi}</a>` : ""}
+        </article>
+      `).join("");
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPublications();
+      });
+    });
+
+    searchInput.addEventListener("input", renderPublications);
+    renderPublications();
+
+    function attach3DTilt(element, maxTilt = 8) {
+      element.addEventListener("mousemove", e => {
+        const rect = element.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -maxTilt;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * maxTilt;
+        element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+      });
+
+      element.addEventListener("mouseleave", () => {
+        element.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+      });
+    }
+
+    const profileCard = document.getElementById("tiltProfileCard");
+    if (profileCard) attach3DTilt(profileCard, 8);
+    document.querySelectorAll(".tilt-card").forEach(card => attach3DTilt(card, 5));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value;
+      const email = document.getElementById("senderEmail").value;
+      const subject = document.getElementById("senderSubject").value;
+      const msg = document.getElementById("senderMessage").value;
+      const body = `Name: ${name}\nEmail: ${email}\n\n${msg}`;
+      window.location.href = `mailto:sudhir_2221cs14@iitp.ac.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    (function initThreeScene() {
+      const canvas = document.getElementById("bg-canvas");
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 34;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const globeGeo = new THREE.IcosahedronGeometry(11, 2);
+      const globeMat = new THREE.MeshBasicMaterial({
+        color: 0x4338ca,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.11
+      });
+      const globeMesh = new THREE.Mesh(globeGeo, globeMat);
+      group.add(globeMesh);
+
+      const nodeCount = 95;
+      const positions = new Float32Array(nodeCount * 3);
+      const nodeVectors = [];
+
+      for (let i = 0; i < nodeCount; i++) {
+        const radius = 12 + Math.random() * 15;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.sin(phi) * Math.sin(theta);
+        const z = radius * Math.cos(phi);
+
+        positions[i * 3] = x;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = z;
+        nodeVectors.push(new THREE.Vector3(x, y, z));
+      }
+
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x0f766e,
+        size: 0.34,
+        transparent: true,
+        opacity: 0.55
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      group.add(particles);
+
+      const linePositions = [];
+      for (let i = 0; i < nodeCount; i++) {
+        for (let j = i + 1; j < nodeCount; j++) {
+          if (nodeVectors[i].distanceTo(nodeVectors[j]) < 7.2) {
+            linePositions.push(
+              nodeVectors[i].x, nodeVectors[i].y, nodeVectors[i].z,
+              nodeVectors[j].x, nodeVectors[j].y, nodeVectors[j].z
+            );
+          }
+        }
+      }
+
+      const lineGeo = new THREE.BufferGeometry();
+      lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x4338ca,
+        transparent: true,
+        opacity: 0.12
+      });
+      const lines = new THREE.LineSegments(lineGeo, lineMat);
+      group.add(lines);
+
+      let mouseX = 0;
+      let mouseY = 0;
+      window.addEventListener("mousemove", e => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 1.2;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const scrollY = window.scrollY * 0.0008;
+
+        globeMesh.rotation.y += 0.0016;
+        particles.rotation.y -= 0.001;
+        lines.rotation.y -= 0.001;
+
+        group.rotation.y += (mouseX - group.rotation.y) * 0.04;
+        group.rotation.x += (mouseY + scrollY - group.rotation.x) * 0.04;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+  </script>
+</body>
+</html>
